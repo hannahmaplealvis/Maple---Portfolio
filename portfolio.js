@@ -203,6 +203,51 @@ const Maple = {
   function neighbor(direction){
     return modalFilms[modalFilms.indexOf(films[playing])+Number(direction)];
   }
+  // A manual popover can cover both the native dialog and the page beneath it.
+  const wipe = document.createElement("div");
+  wipe.className = "film-wipe";
+  wipe.popover = "manual";
+  wipe.setAttribute("aria-hidden", "true");
+  document.body.append(wipe);
+  let wipeId = 0;
+  async function sweep(closing, covered) {
+    const id = ++wipeId;
+    if (wipe.showPopover && wipe.matches(":popover-open")) wipe.hidePopover();
+    if (Maple.reduce.matches || !wipe.showPopover || !wipe.animate) {
+      covered();
+      return;
+    }
+    const count = isSmall.matches ? 5 : 9;
+    const bands = Array.from({length:count}, () => document.createElement("i"));
+    const star = document.createElement("b");
+    wipe.replaceChildren(...bands, star);
+    wipe.showPopover();
+    const direction = closing ? -1 : 1;
+    const travel = offset => ({transform:"translateY(" + offset * direction + "%)"});
+    const animations = bands.map((band, i) => band.animate([
+      {...travel(100), easing:"cubic-bezier(.55,0,.22,1)"},
+      {...travel(0), offset:.38},
+      {...travel(0), offset:.62, easing:"cubic-bezier(.7,0,.32,1)"},
+      travel(-100)
+    ], {duration:640, delay:110 * (closing ? count-1-i : i)/(count-1), fill:"both"}));
+    const spin = star.animate([
+      {transform:"scale(0) rotate(-90deg)"},
+      {transform:"scale(1.12) rotate(10deg)",offset:.42},
+      {transform:"scale(1) rotate(30deg)",offset:.58},
+      {transform:"scale(0) rotate(150deg)"}
+    ], {duration:420, delay:165, fill:"both", direction:closing ? "reverse" : "normal"});
+    // Wait for the last band to cover the viewport before swapping scenes.
+    const midpoint = wipe.animate([{opacity:1},{opacity:1}],375);
+    await midpoint.finished;
+    if (id !== wipeId) return;
+    covered();
+    await Promise.all([...animations,spin].map(a => a.finished));
+    if (id === wipeId) {
+      wipe.hidePopover();
+      wipe.replaceChildren();
+    }
+  }
+  let closing = false;
   // Keep history to one entry per viewing session, including previous and next.
   function show(index, autoplay) {
     const link = films[index];
@@ -234,8 +279,12 @@ const Maple = {
     failure.hidden = true;
     find("a",failure).href = link.href;
     if (!dialog.open) {
+      closing = false;
       Maple.lenis?.stop();
+      const animate = autoplay && link.closest("#other-works");
+      if (animate) dialog.classList.add("waiting-for-wipe");
       dialog.showModal();
+      if (animate) sweep(false, () => dialog.classList.remove("waiting-for-wipe"));
     }
     close.focus({preventScroll:true});
     dialog.scrollTop = 0;
@@ -251,7 +300,18 @@ const Maple = {
     link.focus({preventScroll:true});
   }
   function leave() {
+    if (closing || !dialog.open) return;
     const link = films[playing];
+    if (link.closest("#other-works")) {
+      closing = true;
+      player.pause();
+      sweep(true, () => {
+        if (dialog.open && films[playing] === link) dismiss(link);
+        closing = false;
+      });
+    } else dismiss(link);
+  }
+  function dismiss(link) {
     dialog.close();
     if (history.state?.watch) history.back();
     else {
@@ -284,6 +344,7 @@ const Maple = {
     });
   }
   steps.forEach(button => button.addEventListener("click", () => {
+    if (closing) return;
     const index = films.indexOf(neighbor(button.dataset.step));
     if (!films[index]) return;
     history.replaceState(history.state, "", routeFor(films[index]));
@@ -299,6 +360,8 @@ const Maple = {
   });
   dialog.addEventListener("close", () => {
     if (dialog.open) return;
+    closing = false;
+    dialog.classList.remove("waiting-for-wipe");
     player.pause();
     player.removeAttribute("src");
     player.removeAttribute("poster");
