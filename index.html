@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fff9e7">
+  <meta name="description" content="Maple’s video editing and motion graphics portfolio. Watch the showreel, explore animation, documentary and typography projects, and get in touch.">
+  <title>Maple - Portfolio</title>
+  <link rel="icon" href="art/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="type/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="type/nunito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="lib/gsap.min.js"></script>
+  <script defer src="lib/ScrollTrigger.min.js"></script>
+  <script defer src="lib/lenis.min.js"></script>
+  <script defer src="crew.js"></script>
+  <script defer src="portfolio.js"></script>
+  <script defer src="playback.js"></script>
+  <script defer src="interactions.js"></script>
+  <script defer src="motion.js"></script>
+  <script defer src="gravity.js"></script>
+</head>
+<body>
+  <a class="skip" href="#works">Skip to work</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="tri" viewBox="0 0 32 32">
+      <path fill="currentColor" d="M5 6Q5 0 11 3L28 13Q33 16 28 19L11 29Q5 32 5 26Z"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 32 32">
+      <path stroke="currentColor" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M4 16h23M17 5l11 11-11 11"/>
+    </symbol>
+    <symbol id="add" viewBox="0 0 32 32"><path d="M5 16H27M16 5V27" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="4.2"/></symbol>
+    <symbol id="snap" viewBox="0 0 70 65">
+      <path stroke="currentColor" stroke-width="8" stroke-linecap="round" d="M13 44L6 20M31 39L43 6M48 51L65 41"/>
+    </symbol>
+    <symbol id="flower" viewBox="0 0 72 72">
+      <path fill="currentColor" d="M28 26C5 -4 51 -9 42 22C65 -5 83 30 51 33C90 43 58 70 43 48C54 81 11 77 26 47C-6 72 -9 29 20 36C-7 18 20 3 28 26Z"/>
+    </symbol>
+    <symbol id="wave" viewBox="0 0 104 54">
+      <path fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" d="M6 41C15 -3 35 59 47 24S77 47 98 9"/>
+    </symbol>
+    <symbol id="twist" viewBox="0 0 104 79">
+      <path fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" d="M5 49C24 85 94 48 65 17C38 -12 7 61 64 56Q95 54 99 28"/>
+    </symbol>
+    <symbol id="silent" viewBox="0 0 28 28">
+      <path stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none" d="M3 10H8L14 5V23L8 18H3ZM19 10L26 18M19 18L26 10"/>
+    </symbol>
+    <symbol id="sound" viewBox="0 0 28 28">
+      <g stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none">
+        <path d="M3 10H8L14 5V23L8 18H3Z"/>
+        <path class="ring" d="M18 10Q22 14 18 18M22 6Q29 14 22 22"/>
+      </g>
+    </symbol>
+  </svg>
+  <header class="mast">
+    <a class="brand" href="#home" aria-label="Maple home"><img src="art/mark.svg" alt="" width="54" height="50">Maple</a>
+    <nav aria-label="Main" id="nav">
+      <a href="#works">Works</a>
+      <a href="#what-i-do">About</a>
+      <a href="#contact" class="hello">Contact <svg aria-hidden="true" class="ne"><use href="#arrow"/></svg></a>
+    </nav>
+    <button class="toggle" aria-expanded="false" aria-controls="nav">Menu <span></span></button>
+  </header>
+  <main>
+    <section class="opening" id="home" aria-labelledby="maple">
+      <div class="identity">
+        <h1 id="maple">
+          <span class="sr">Maple</span>
+          <svg class="letters" viewBox="0 0 900 321" fill="currentColor" fill-rule="evenodd" aria-hidden="true">
+            <path transform="translate(-11 0) rotate(-8 130 160)" d="M13 215L30 91C35 50 87 35 108 76L139 139L173 70C190 38 242 47 246 88L257 213C262 262 193 272 191 224L188 165L165 211C154 234 122 235 109 211L88 166L80 222C77 271 6 264 13 215Z"/>
+            <path transform="rotate(5 350 160)" d="M369 97C390 72 433 82 433 112L432 216C431 256 386 253 374 232C335 274 261 244 261 172C260 111 315 65 369 97ZM349 143C318 142 315 198 346 198C381 199 383 143 349 143Z"/>
+            <path transform="translate(6 0) rotate(-5 525 170)" d="M447 109C447 72 486 62 505 84C558 43 621 89 620 153C619 212 575 249 512 231L513 273C515 319 447 320 447 273ZM533 127C503 127 501 183 533 183C566 183 566 126 533 127Z"/>
+            <path transform="translate(15 0) rotate(8 663 134)" d="M631 55C630 8 699 6 700 54L699 204C699 256 627 249 629 206Z"/>
+            <path transform="translate(14 0) rotate(-6 799 175)" d="M781 192C791 218 824 214 846 200C875 181 905 223 873 246C818 285 728 264 716 192C703 119 762 71 821 83C871 93 893 137 886 166Q883 177 866 179ZM777 154L830 147C824 120 781 121 777 154Z"/>
+          </svg>
+        </h1>
+        <p class="role">Video Editor</p>
+        <a class="reel" id="showreel" href="films/showreel.mp4" data-film="showreel" aria-haspopup="dialog">
+          <svg aria-hidden="true"><use href="#tri"/></svg> Play showreel <span class="time">01:00</span>
+        </a>
+      </div>
+      <div class="decor" aria-hidden="true">
+        <svg class="accent marks"><use href="#snap"/></svg>
+        <svg class="accent bend"><use href="#wave"/></svg>
+        <svg class="accent curl"><use href="#twist"/></svg>
+        <svg class="accent petal"><use href="#flower"/></svg>
+        <svg class="accent petal2"><use href="#flower"/></svg>
+        <svg class="accent marks2"><use href="#snap"/></svg>
+        <svg class="accent bend2"><use href="#wave"/></svg>
+      </div>
+      <button class="actor pip" aria-label="Make Pip peek" data-from="top"><span class="puppet" data-cast="pip"></span></button>
+      <button class="actor pop" aria-label="Make Pop bounce" data-from="left"><span class="puppet" data-cast="pop"></span></button>
+      <button class="actor skip-bean" aria-label="Make Skip wave" data-from="right"><span class="puppet" data-cast="skip"></span></button>
+      <button class="actor loop" aria-label="Make Loop dance" data-from="bottom"><span class="puppet" data-cast="loop"></span></button>
+      <button class="actor zip" aria-label="Make Zip jump" data-from="bottom"><span class="puppet" data-cast="zip"></span></button>
+      <a class="scroll" href="#works">Scroll down <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </section>
+    <section id="works" class="chapter feature-zone" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="work-heading">
+          <h2 id="work-title">Selected Works</h2>
+          <nav class="categories" aria-label="Work collections">
+            <a href="#more-works">Featured</a>
+            <a href="#typography">Typography Edits</a>
+            <a href="#other-works">More Works</a>
+          </nav>
+        </div>
+        <section aria-label="Featured projects" id="more-works" aria-roledescription="carousel">
+          <div class="featured" aria-live="polite">
+            <article class="feature">
+              <a data-film="benilde" href="films/video-1.mp4" aria-label="Play Benilde - Freshmen Orientation" data-clip="video-1"><span class="frame"><img src="previews/video-1.webp" alt="" loading="lazy" decoding="async"><span class="play"><svg aria-hidden="true"><use href="#tri"/></svg></span><span class="time">05:42</span></span></a>
+              <div class="feature-info">
+                <h3 class="title" id="benilde-title">Benilde - Freshmen Orientation</h3>
+                <p class="meta"><span class="kind">Event Video</span> <time>2026</time></p>
+                <p class="story">Produced the event's official acknowledgement video. The main creative challenge was adapting the overarching "multiverse" theme into a clear, cohesive visual sequence. This approach ensured that the final moments of the orientation left the incoming students with a strong, memorable impression of the school's creative culture.</p>
+                <p class="tools">After Effects, Premiere Pro</p>
+                <ul class="skills" aria-label="Skills"><li>Motion Graphics</li><li>Typography</li><li>Video Editing</li></ul>
+              </div>
+            </article>
+            <article class="feature">
+              <a data-film="non-voters" href="films/video-4.mp4" aria-label="Play Non Voters - The Citizen" data-clip="video-4"><span class="frame"><img src="previews/video-4.webp" alt="" loading="lazy" decoding="async"><span class="play"><svg aria-hidden="true"><use href="#tri"/></svg></span><span class="time">02:36</span></span></a>
+              <div class="feature-info">
+                <h3 class="title" id="non-voters-title">Non Voters - The Citizen</h3>
+                <p class="meta"><span class="kind">Documentary</span> <time>2026</time></p>
+                <p class="story">This documentary explores why some Filipinos don’t register to vote, from political frustrations to the hassle of registering. I edited the interviews so one response led naturally into the next, without showing the questions on screen. I used B-roll and motion graphics to illustrate the speakers’ points and keep viewers engaged.</p>
+                <p class="tools">After Effects, Premiere Pro</p>
+                <ul class="skills" aria-label="Skills"><li>Typography</li><li>Motion Graphics</li><li>Video Editing</li></ul>
+              </div>
+            </article>
+            <article class="feature">
+              <a data-film="sau" href="films/video-2.mp4" aria-label="Play De La Salle Brothers, Inc. SAU" data-clip="video-2"><span class="frame"><img src="previews/video-2.webp" alt="" loading="lazy" decoding="async"><span class="play"><svg aria-hidden="true"><use href="#tri"/></svg></span><span class="time">02:19</span></span></a>
+              <div class="feature-info">
+                <h3 class="title" id="sau-title">De La Salle Brothers, Inc. SAU</h3>
+                <p class="meta"><span class="kind">Organization Documentary</span> <time>2025</time></p>
+                <p class="story">I produced this video for the Social Action Unit to show what its mission looks like in practice. I paired highlights from the past year with the team’s reflections on what keeps them committed to serving others. I wanted viewers to feel that dedication, understand the years of work behind it, and feel confident making a donation.</p>
+                <p class="tools">After Effects, Premiere Pro</p>
+                <ul class="skills" aria-label="Skills"><li>Motion Graphics</li><li>Typography</li><li>Video Editing</li></ul>
+              </div>
+            </article>
+            <article class="feature">
+              <a data-film="moments" href="films/video-3.mp4" aria-label="Play The Moments We Cherish" data-clip="video-3"><span class="frame"><img src="previews/video-3.webp" alt="" loading="lazy" decoding="async"><span class="play"><svg aria-hidden="true"><use href="#tri"/></svg></span><span class="time">02:21</span></span></a>
+              <div class="feature-info">
+                <h3 class="title" id="moments-title">The Moments We Cherish</h3>
+                <p class="meta"><span class="kind">Motion Graphics</span> <time>2025</time></p>
+                <p class="story">This 2D animated capstone explores the place of tarpaulin banners in Filipino culture. I designed the characters, drew their turnarounds, and animated them in After Effects. With just two weeks to animate, I focused on the gestures that carried each scene, using timing and sound effects to bring the characters to life.</p>
+                <p class="tools">After Effects</p>
+                <ul class="skills" aria-label="Skills"><li>Animating</li><li>Sound Effects</li><li>Typography</li><li>Character Design</li><li>Post Processing</li></ul>
+              </div>
+            </article>
+          </div>
+          <div class="cues" role="group" aria-label="Choose a featured project">
+            <div class="pair">
+              <button aria-label="Previous featured project" class="disc" data-move="-1"><svg aria-hidden="true" class="reverse"><use href="#arrow"/></svg></button>
+              <button aria-label="Next featured project" class="disc" data-move="1"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            </div>
+            <div class="choices">
+              <button aria-pressed="true" aria-controls="benilde-title"><b>01</b> Benilde - Freshmen Orientation</button>
+              <button aria-pressed="false" aria-controls="non-voters-title"><b>02</b> Non Voters - The Citizen</button>
+              <button aria-pressed="false" aria-controls="sau-title"><b>03</b> De La Salle Brothers, Inc. SAU</button>
+              <button aria-pressed="false" aria-controls="moments-title"><b>04</b> The Moments We Cherish</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+    <div class="runway">
+    <section class="chapter edits" id="typography" aria-labelledby="edits-title">
+      <div class="wrap work-heading">
+        <h2 id="edits-title">Typography Edits</h2>
+        <div class="pair">
+              <button aria-label="Previous typography edit" class="disc" data-slide="-1"><svg aria-hidden="true" class="reverse"><use href="#arrow"/></svg></button>
+              <button aria-label="Next typography edit" class="disc" data-slide="1"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            </div>
+      </div>
+      <div class="strip" role="group" aria-label="Typography Edits" data-lenis-prevent-horizontal>
+        <article>
+          <a data-film="less-i-know" href="films/less-i-know.mp4" aria-label="Play The Less I Know The Better — Tame Impala" aria-haspopup="dialog" data-clip="thumb-vid-1">
+            <span class="peeker" aria-hidden="true" data-cast="pop"></span>
+            <span class="frame"><img src="previews/thumb-vid-1.webp" alt="" loading="lazy" decoding="async"><span class="play"><svg aria-hidden="true"><use href="#tri"/></svg></span><span class="time">00:37</span></span>
+            <h3 class="title">The Less I Know The Better — Tame Impala</h3>
+          </a>
+          <p class="story">Produced for social media marketing to boost the song's reach and performance on trends.</p>
+          <a class="post" href="https://www.tiktok.com/@maple.zip/video/7585952666820398357?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener noreferrer">View on TikTok <svg aria-hidden="true" class="ne"><use href="#arrow"/></svg></a>
+        </article>
+        <article>
+          <a data-film="let-it-happen" href="films/let-it-happen.mp4" aria-label="Play Let It Happen — Tame Impala" aria-haspopup="dialog" data-clip="thumb-vid-2">
+            <span class="peeker" aria-hidden="true" data-cast="skip"></span>
+            <span class="frame"><img src="previews/thumb-vid-2.webp" alt="" loading="lazy" decoding="async"><span class="play"><svg aria-hidden="true"><use href="#tri"/></svg></span><span class="time">00:20</span></span>
+            <h3 class="title">Let It Happen — Tame Impala</h3>
+          </a>
+          <p class="story">Produced to hold viewer attention and push song discovery on TikTok.</p>
+          <a class="post" href="https://www.tiktok.com/@maple.zip/video/7547804953222335752?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener noreferrer">View on TikTok <svg aria-hidden="true" class="ne"><use href="#arrow"/></svg></a>
+        </article>
+        <article>
+          <a data-film="magnetic" href="films/magnetic.mp4" aria-label="Play Magnetic — Illit" aria-haspopup="dialog" data-clip="thumb-vid-3">
+            <span class="peeker" aria-hidden="true" data-cast="loop"></span>
+            <span class="frame"><img src="previews/thumb-vid-3.webp" alt="" loading="lazy" decoding="async"><span class="play"><svg aria-hidden="true"><use href="#tri"/></svg></span><span class="time">00:20</span></span>
+            <h3 class="title">Magnetic — Illit</h3>
+          </a>
+          <p class="story">Created to boost the song’s reach on social media.</p>
+          <a class="post" href="https://www.tiktok.com/@maple.zip/video/7351966868351061254?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener noreferrer">View on TikTok <svg aria-hidden="true" class="ne"><use href="#arrow"/></svg></a>
+        </article>
+        <article>
+          <a data-film="super-far" href="films/super-far.mp4" aria-label="Play Super Far — LANY" aria-haspopup="dialog" data-clip="thumb-vid-4">
+            <span class="peeker" aria-hidden="true" data-cast="zip"></span>
+            <span class="frame"><img src="previews/thumb-vid-4.webp" alt="" loading="lazy" decoding="async"><span class="play"><svg aria-hidden="true"><use href="#tri"/></svg></span><span class="time">00:22</span></span>
+            <h3 class="title">Super Far — LANY</h3>
+          </a>
+          <p class="story">Made for social media promotion to spark listener engagement around the track.</p>
+          <a class="post" href="https://www.tiktok.com/@maple.zip/video/7632373524358778133?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener noreferrer">View on TikTok <svg aria-hidden="true" class="ne"><use href="#arrow"/></svg></a>
+        </article>
+        <article>
+          <a data-film="apple" href="films/apple.mp4" aria-label="Play Apple — Charli xcx" aria-haspopup="dialog" data-clip="thumb-vid-5">
+            <span class="peeker" aria-hidden="true" data-cast="sprig"></span>
+            <span class="frame"><img src="previews/thumb-vid-5.webp" alt="" loading="lazy" decoding="async"><span class="play"><svg aria-hidden="true"><use href="#tri"/></svg></span><span class="time">00:27</span></span>
+            <h3 class="title">Apple — Charli xcx</h3>
+          </a>
+          <p class="story">Produced to support the social media promotion and viral momentum of the album BRAT.</p>
+          <a class="post" href="https://www.tiktok.com/@maple.zip/video/7394287527710002439?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener noreferrer">View on TikTok <svg aria-hidden="true" class="ne"><use href="#arrow"/></svg></a>
+        </article>
+        <article>
+          <a data-film="rhinestone-eyes" href="films/rhinestone-eyes.mp4" aria-label="Play Rhinestone Eyes — Gorillaz" aria-haspopup="dialog" data-clip="thumb-vid-6">
+            <span class="peeker" aria-hidden="true" data-cast="pip"></span>
+            <span class="frame"><img src="previews/thumb-vid-6.webp" alt="" loading="lazy" decoding="async"><span class="play"><svg aria-hidden="true"><use href="#tri"/></svg></span><span class="time">00:21</span></span>
+            <h3 class="title">Rhinestone Eyes — Gorillaz</h3>
+          </a>
+          <p class="story">Made to build social media traction and fan shares around the track.</p>
+          <a class="post" href="https://vt.tiktok.com/ZSGM31drs/" target="_blank" rel="noopener noreferrer">View on TikTok <svg aria-hidden="true" class="ne"><use href="#arrow"/></svg></a>
+        </article>
+        <article>
+          <a data-film="prima" href="films/prima.mp4" aria-label="Play Prima — Adéla" aria-haspopup="dialog" data-clip="thumb-vid-7">
+            <span class="peeker" aria-hidden="true" data-cast="mochi"></span>
+            <span class="frame"><img src="previews/thumb-vid-7.webp" alt="" loading="lazy" decoding="async"><span class="play"><svg aria-hidden="true"><use href="#tri"/></svg></span><span class="time">00:42</span></span>
+            <h3 class="title">Prima — Adéla</h3>
+          </a>
+          <p class="story">Experimental spreadsheet-grid lyric edit produced to promote the album Prima.</p>
+          <a class="post" href="https://www.instagram.com/reel/DcWQBb3JqWZ/?utm_source=ig_web_copy_link&amp;avpt=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer">View on Instagram <svg aria-hidden="true" class="ne"><use href="#arrow"/></svg></a>
+        </article>
+      </div>
+    </section>
+    </div>
+    <section class="chapter archive" id="other-works" aria-labelledby="archive-title">
+      <div class="wrap">
+        <div class="work-heading"><h2 id="archive-title">More Works</h2><span class="lurk" data-cast="zip" aria-hidden="true"></span></div>
+        <article>
+          <a data-film="senadorsuri" href="films/other-1.mp4" aria-label="Play SenadorSuri Website" aria-haspopup="dialog" data-clip="other-1">
+            <span class="frame"><img src="previews/other-1.webp" alt="" loading="lazy" decoding="async"><span class="play"><svg aria-hidden="true"><use href="#tri"/></svg></span><span class="time">01:10</span></span>
+            <h3 class="title">SenadorSuri Website</h3>
+            <span class="kind">Website Explainer</span><time>2024</time>
+            <span class="time">01:10</span><svg aria-hidden="true" class="go"><use href="#tri"/></svg>
+          </a>
+          <p class="story" hidden>Our team built SenadorSuri to help voters compare Senate candidates ahead of the election. For the explainer, I showed how the site works on a phone and a laptop. I animated the interface and used kinetic typography to draw attention to the details voters could compare.</p>
+          <p class="tools" hidden>After Effects, Premiere Pro</p>
+        </article>
+        <article>
+          <a data-film="360" href="films/other-2.mp4" aria-label="Play 360 - Charli Xcx Personal MV" aria-haspopup="dialog" data-clip="other-2">
+            <span class="frame"><img src="previews/other-2.webp" alt="" loading="lazy" decoding="async"><span class="play"><svg aria-hidden="true"><use href="#tri"/></svg></span><span class="time">01:06</span></span>
+            <h3 class="title">360 - Charli Xcx Personal MV</h3>
+            <span class="kind">Music Video</span><time>2025</time>
+            <span class="time">01:06</span><svg aria-hidden="true" class="go"><use href="#tri"/></svg>
+          </a>
+          <p class="story" hidden>For this university challenge, we had one hour to shoot and three hours to edit. I cut the footage to the beat of Charli Xcx’s “360,” then used animated type, motion graphics, and visual effects to give the performance its own rhythm.</p>
+          <p class="tools" hidden>After Effects, Premiere Pro</p>
+        </article>
+        <article>
+          <a data-film="monotony" href="films/other-3.mp4" aria-label="Play Monotony Incomplete" aria-haspopup="dialog" data-clip="other-3">
+            <span class="frame"><img src="previews/other-3.webp" alt="" loading="lazy" decoding="async"><span class="play"><svg aria-hidden="true"><use href="#tri"/></svg></span><span class="time">00:29</span></span>
+            <h3 class="title">Monotony Incomplete</h3>
+            <span class="kind">Animation Study</span><time>2026</time>
+            <span class="time">00:29</span><svg aria-hidden="true" class="go"><use href="#tri"/></svg>
+          </a>
+          <p class="story" hidden>What if a ball could escape the animation and fall into the After Effects timeline? I used Newton to experiment with how the ball would move and bounce once the editing interface became part of its world. I started this piece for a university exhibit and left it unfinished.</p>
+          <p class="tools" hidden>After Effects, Cinema 4D</p>
+        </article>
+        <article>
+          <a data-film="batu-seremban" href="films/other-4.mp4" aria-label="Play Batu Seremban" aria-haspopup="dialog" data-clip="other-4">
+            <span class="frame"><img src="previews/other-4.webp" alt="" loading="lazy" decoding="async"><span class="play"><svg aria-hidden="true"><use href="#tri"/></svg></span><span class="time">04:06</span></span>
+            <h3 class="title">Batu Seremban</h3>
+            <span class="kind">Video Editing</span><time>2026</time>
+            <span class="time">04:06</span><svg aria-hidden="true" class="go"><use href="#tri"/></svg>
+          </a>
+          <p class="story" hidden>For this solo project, I wanted the visuals to feel as lively as a round of Batu Seremban. I paired traditional motifs with bright title cards and animated graphics, then used sweeps of paint to carry the viewer from one part of the game to the next.</p>
+          <p class="tools" hidden>After Effects, Premiere Pro</p>
+        </article>
+        <article>
+          <a data-film="mt-makiling" href="films/other-5.mp4" aria-label="Play Mt. Makiling Paper Style" aria-haspopup="dialog" data-clip="other-5">
+            <span class="frame"><img src="previews/other-5.webp" alt="" loading="lazy" decoding="async"><span class="play"><svg aria-hidden="true"><use href="#tri"/></svg></span><span class="time">00:30</span></span>
+            <h3 class="title">Mt. Makiling Paper Style</h3>
+            <span class="kind">Paper Animation</span><time>2025</time>
+            <span class="time">00:30</span><svg aria-hidden="true" class="go"><use href="#tri"/></svg>
+          </a>
+          <p class="story" hidden>I told the story of Mt. Makiling in a series of short scenes that unfold like pages in a vintage scrapbook. With only 30 seconds to work with, I used each fold as a transition. My favorite part was timing the sound effects to make the paper feel tangible.</p>
+          <p class="tools" hidden>After Effects</p>
+        </article>
+        <article>
+          <a data-film="audacity" href="films/other-6.mp4" aria-label="Play Audacity Exhibit Trailer" aria-haspopup="dialog" data-clip="other-6">
+            <span class="frame"><img src="previews/other-6.webp" alt="" loading="lazy" decoding="async"><span class="play"><svg aria-hidden="true"><use href="#tri"/></svg></span><span class="time">00:26</span></span>
+            <h3 class="title">Audacity Exhibit Trailer</h3>
+            <span class="kind">Exhibit Trailer</span><time>2026</time>
+            <span class="time">00:26</span><svg aria-hidden="true" class="go"><use href="#tri"/></svg>
+          </a>
+          <p class="story" hidden>I made this teaser to introduce the theme of our university’s Audacity exhibit. I drew on our team’s visual identity and kept the wording short, using the scale, movement, and timing of the type to build anticipation for the show.</p>
+          <p class="tools" hidden>After Effects</p>
+        </article>
+      </div>
+    </section>
+    <section class="chapter about" id="what-i-do" aria-labelledby="about-title">
+      <div class="wrap split">
+        <div class="bio">
+          <h2 id="about-title">Hi, I’m Maple.</h2>
+          <p>I’m a detail-oriented video editor with five years of experience and a background in multimedia arts. I love collaborating with other creatives, experimenting with pacing, and learning new techniques from my peers.</p>
+          <a class="text-link" href="https://drive.google.com/file/d/1e8Y-NAn72xrMA3TF7njc9tYFpZ0IKEes/view?usp=sharing" target="_blank" rel="noopener noreferrer">View My Resume <svg class="ne" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <figure>
+            <button class="color-in" aria-label="Change the colors of Pop and Skip">
+              <span data-cast="pop"></span><span data-cast="skip"></span>
+            </button>
+            <figcaption>Trace the monsters or tap to change their colors.</figcaption>
+          </figure>
+        </div>
+        <div class="toolbox">
+          <h3>Tools I Use</h3>
+          <p>After Effects, Premiere Pro, Illustrator, Photoshop, and Canva</p>
+          <div class="services">
+            <details open>
+              <summary>Video Editing<svg aria-hidden="true"><use href="#add"/></svg></summary>
+              <ul><li>Offline Editing</li><li>Interview Cuts</li><li>Color Correction</li><li>Sound Editing</li><li>Post-Production</li><li>Campaign Videos</li></ul>
+            </details>
+            <details>
+              <summary>Motion Graphics<svg aria-hidden="true"><use href="#add"/></svg></summary>
+              <ul><li>Kinetic Typography</li><li>Title Sequences</li><li>Transitions</li><li>UI Mockups</li><li>Rotoscoping</li><li>Compositing</li></ul>
+            </details>
+            <details>
+              <summary>Social Media Content<svg aria-hidden="true"><use href="#add"/></svg></summary>
+              <ul><li>Short-Form Videos</li><li>Music Promos</li><li>Lyric Edits</li><li>Branded Content</li><li>Teaser Trailers</li><li>Event Recaps</li></ul>
+            </details>
+            <details>
+              <summary>Graphic Design<svg aria-hidden="true"><use href="#add"/></svg></summary>
+              <ul><li>Posters</li><li>Layout Design</li><li>Marketing Materials</li><li>Social Media Graphics</li><li>Packaging</li><li>Basic 3D Design</li></ul>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="chapter garden" id="checklist" aria-labelledby="garden-title" data-stage="0">
+      <div class="wrap split">
+        <div>
+          <h2 id="garden-title">Here if you want…</h2>
+          <p>Check the boxes to hatch a little monster.</p>
+          <div class="checks">
+            <label><input type="checkbox"><span>A reliable extra set of hands</span></label>
+            <label><input type="checkbox"><span>A creative who sweats the tiny details</span></label>
+            <label><input type="checkbox"><span>Visuals that move</span></label>
+          </div>
+          <div class="garden-actions">
+            <a class="hello" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=socialscontact.maple@gmail.com" target="_blank" rel="noopener noreferrer">Let’s Chat! <svg class="ne" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <button class="chime" aria-pressed="true" aria-label="Interface sounds"><svg aria-hidden="true"><use href="#sound"/></svg> <span>Sound on</span></button>
+          </div>
+        </div>
+        <div class="hatch">
+          <div class="nest">
+            <svg viewBox="0 0 440 350" aria-hidden="true">
+              <ellipse cx="223" cy="303" rx="190" ry="27" fill="#61c993"/>
+              <path d="M96 303Q38 244 64 224Q84 206 102 267Q103 207 130 222Q150 234 124 304ZM314 304Q282 198 309 200Q334 191 332 252Q366 185 390 210Q402 225 360 270Q406 245 415 263Q431 289 349 309Z" fill="#178b61"/>
+              <path d="M127 307Q50 304 26 281Q11 267 34 257Q71 252 97 279Q84 246 99 239Q118 234 127 307ZM298 301Q310 229 333 251Q341 261 323 285Q384 250 381 282Q372 303 298 301Z" fill="#4bb64a"/>
+              <g fill="#ffdf4a"><circle cx="53" cy="168" r="11"/><circle cx="365" cy="75" r="10"/></g>
+            </svg>
+            <span class="baby" data-cast="sprig"></span>
+            <svg class="shell" viewBox="0 0 440 350" aria-hidden="true">
+              <g class="lid-top">
+                <path fill="#fff9e7" d="M103 205C100 123 164 31 221 32C285 33 334 128 337 205L303 176 267 209 219 172 177 204 145 183Z"/>
+                <g fill="#9063e9"><circle cx="176" cy="116" r="22"/><circle cx="255" cy="84" r="14"/><circle cx="292" cy="149" r="13"/></g>
+                <path class="crack" d="M190 193l27-40-13-15 22-28" fill="none" stroke="#23223e" stroke-linejoin="round" stroke-width="6"/>
+              </g>
+              <g class="lid-base">
+                <path fill="#fff9e7" d="M103 203L145 181 177 202 219 170 267 207 303 174 337 203C349 355 85 355 103 203Z"/>
+                <circle cx="232" cy="260" r="24" fill="#ff799e"/><circle cx="148" cy="234" r="12" fill="#ffc419"/><circle cx="294" cy="237" r="13" fill="#9063e9"/>
+              </g>
+            </svg>
+            <a class="hatch-play" href="films/showreel.mp4" aria-label="Play the showreel again" aria-haspopup="dialog" hidden><svg aria-hidden="true"><use href="#tri"/></svg></a>
+          </div>
+          <p role="status"></p>
+        </div>
+      </div>
+    </section>
+    <section class="chapter contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <h2 id="contact-title">Let’s talk</h2>
+        <p>Got footage, a rough cut, or just an idea?</p>
+        <div class="email">
+          <a href="mailto:socialscontact.maple@gmail.com">socialscontact.maple@gmail.com</a>
+          <button class="copy" aria-label="Copy email address">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" aria-hidden="true">
+              <rect x="11" y="10" width="16" height="18" rx="3"/><path d="M7 22Q4 22 4 19V7Q4 4 7 4H17Q21 4 21 6"/>
+            </svg>
+          </button>
+          <span role="status"></span>
+        </div>
+        <div class="socials">
+          <a href="https://www.instagram.com/maple.zip/" target="_blank" rel="noopener noreferrer">Instagram <svg class="ne" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="https://www.tiktok.com/@maple.zip" target="_blank" rel="noopener noreferrer">TikTok <svg class="ne" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="https://www.linkedin.com/in/hannahalvis/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="ne" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="playground" role="group" aria-label="Drag or tap a monster to bounce it">
+        <button aria-label="Toss Pop" data-cast="pop"></button>
+        <button aria-label="Toss Skip" data-cast="skip"></button>
+        <button aria-label="Toss Maple" data-cast="sprig"></button>
+        <button aria-label="Toss Zip" data-cast="zip"></button>
+        <button aria-label="Toss Loop" data-cast="loop"></button>
+        <button aria-label="Toss Mochi" data-cast="mochi"></button>
+        <button aria-label="Toss Pip" data-cast="pip"></button>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a class="brand" href="#home" aria-label="Maple home"><img src="art/mark.svg" alt="" width="54" height="50">Maple</a>
+    <a class="top" href="#home">Back to top <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+  <a href="#home" class="disc return" aria-label="Back to top" hidden><svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>
+  <dialog aria-labelledby="now" data-lenis-prevent>
+    <div class="viewer-top">
+      <span></span>
+      <button class="close disc" aria-label="Close player" autofocus><svg viewBox="0 0 32 32" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M7 7L25 25M7 25L25 7"/></svg></button>
+    </div>
+    <div class="screen">
+      <video controls playsinline preload="metadata"></video>
+      <p role="alert" hidden>Playback is unavailable. <a>Open the video file</a></p>
+    </div>
+    <div class="notes">
+      <h2 id="now" aria-live="polite"></h2>
+      <div class="details"></div>
+    </div>
+    <nav aria-label="Browse videos">
+      <button data-step="-1"><svg class="reverse" aria-hidden="true"><use href="#arrow"/></svg><span>Previous<strong></strong></span></button>
+      <button data-step="1"><span>Next<strong></strong></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </nav>
+  </dialog>
+</body>
+</html>
