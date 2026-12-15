@@ -209,6 +209,83 @@ const Maple = {
   wipe.popover = "manual";
   wipe.setAttribute("aria-hidden", "true");
   document.body.append(wipe);
+  // Hand-drawn sticker heads, shuffled without consecutive repeats.
+  const eye = (x,y,r) => `<g transform="translate(${x} ${y}) scale(${r/20})">
+    <ellipse rx="20" ry="24" fill="#fffef5"/>
+    <ellipse rx="10" ry="14" cy="2"/><circle cx="4" cy="-4" r="3.5" fill="white"/>
+  </g>`;
+  const grin = `<path d="M61 122 Q100 134 139 122 C132 167 68 167 61 122"/>
+    <path fill="white" d="M72 125l8 14 7-12M112 127l8 12 7-14"/>
+    <path fill="#ff7396" d="M82 152Q97 136 118 152Q100 160 82 152"/>`;
+  const faces = [
+    ["#ff79b3","M35 76Q16 63 24 21L65 47Q100 29 135 47L176 21Q184 63 165 76C211 208 -11 208 35 76Z",
+      eye(100,85,30)+grin],
+    ["#62d9bc","M29 95Q4 55 45 52Q42 12 83 35Q107 -2 131 39Q183 24 166 74Q212 110 167 132Q164 182 118 165Q78 197 57 159Q-1 162 29 95Z",
+      eye(67,94,16)+eye(100,68,19)+eye(133,94,16)+grin],
+    ["#ffbc34","M29 139Q4 101 43 69Q17 8 72 47L93 19L119 44Q177 5 154 69Q203 112 164 148Q114 196 29 139Z",
+      eye(75,91,22)+eye(124,88,19)+'<path d="M68 128Q102 156 135 123" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/><path fill="white" d="M106 139l10 15 5-20"/>'],
+    ["#a79bff","M35 88L13 52L55 62Q55 20 87 41L115 14L128 54L178 35L164 83C232 203 -29 203 35 88Z",
+      eye(72,90,23)+'<path d="M111 98Q124 74 140 93" stroke="var(--ink)" stroke-width="8" fill="none" stroke-linecap="round"/>'+grin]
+  ];
+  let lastFace = -1;
+  function monster() {
+    let pick = Math.floor(Math.random() * (faces.length - (lastFace >= 0 ? 1 : 0)));
+    if (lastFace >= 0 && pick >= lastFace) pick++;
+    lastFace = pick;
+    const [color, outline, features] = faces[pick];
+    const head = document.createElement("div");
+    head.className = "wipe-monster";
+    head.innerHTML = `<svg viewBox="0 0 200 200" fill="var(--ink)" stroke-linejoin="round">
+      <path d="${outline}" stroke="var(--paper)" stroke-width="15"/>
+      <path d="${outline}" stroke="var(--ink)" stroke-width="5" fill="${color}"/>
+      <path d="M44 117l4-6m3 9 4-6m90 0 4 6m3-9 4 6" stroke="#d84252" stroke-width="4" stroke-linecap="round"/>
+      ${features}</svg>`;
+    return head;
+  }
+
+  function circleOut() {
+    const layers = ["#62688d","#373d60"].map(color => {
+      const disk = document.createElement("div");
+      disk.className = "wipe-disk";
+      disk.style.background = color;
+      return disk;
+    });
+    wipe.replaceChildren(...layers);
+    wipe.showPopover();
+    const radius = Math.hypot(innerWidth,innerHeight)/2 + 2;
+    const circle = r => ({clipPath:"circle("+r+"px at center)"});
+    return layers.map((disk,i) => disk.animate([
+      circle(0),
+      {...circle(0),offset:i*.055,easing:"ease-in-out"},
+      {...circle(radius),offset:.42+i*.055},
+      {...circle(radius),offset:.58-i*.055,easing:"ease-in-out"},
+      {...circle(0),offset:1-i*.055},circle(0)
+    ], {duration:840,fill:"both"}));
+  }
+
+  function bandsIn() {
+
+    const count = isSmall.matches ? 5 : 9;
+    const bands = Array.from({length:count}, () => document.createElement("i"));
+    const head = monster();
+    wipe.replaceChildren(...bands, head);
+    wipe.showPopover();
+
+    const travel = offset => ({transform:"translateY(" + offset + "%)"});
+    const animations = bands.map((band, i) => band.animate([
+      {...travel(100), easing:"cubic-bezier(.55,0,.22,1)"},
+      {...travel(0), offset:.38},
+      {...travel(0), offset:.62, easing:"cubic-bezier(.7,0,.32,1)"},
+      travel(-100)
+    ], {duration:780, delay:125 * i/(count-1), fill:"both"}));
+    animations.push(head.animate([
+      {transform:"scale(0) rotate(-14deg)"},
+      {transform:"scale(1.06) rotate(5deg)",offset:.32},
+      {transform:"scale(1) rotate(-3deg)",offset:.7},
+      {transform:"scale(0) rotate(9deg)"}
+    ], {duration:680,delay:112,fill:"both",easing:"ease-in-out"}));
+    return animations;
+  }
   let wipeId = 0;
   async function sweep(closing, covered) {
     const id = ++wipeId;
@@ -217,31 +294,12 @@ const Maple = {
       covered();
       return;
     }
-    const count = isSmall.matches ? 5 : 9;
-    const bands = Array.from({length:count}, () => document.createElement("i"));
-    const star = document.createElement("b");
-    wipe.replaceChildren(...bands, star);
-    wipe.showPopover();
-    const direction = closing ? -1 : 1;
-    const travel = offset => ({transform:"translateY(" + offset * direction + "%)"});
-    const animations = bands.map((band, i) => band.animate([
-      {...travel(100), easing:"cubic-bezier(.55,0,.22,1)"},
-      {...travel(0), offset:.38},
-      {...travel(0), offset:.62, easing:"cubic-bezier(.7,0,.32,1)"},
-      travel(-100)
-    ], {duration:780, delay:125 * (closing ? count-1-i : i)/(count-1), fill:"both"}));
-    const spin = star.animate([
-      {transform:"scale(0) rotate(-90deg)"},
-      {transform:"scale(1.12) rotate(10deg)",offset:.42},
-      {transform:"scale(1) rotate(30deg)",offset:.58},
-      {transform:"scale(0) rotate(150deg)"}
-    ], {duration:510, delay:197, fill:"both", direction:closing ? "reverse" : "normal"});
-    // Wait for the last band to cover the viewport before swapping scenes.
-    const midpoint = wipe.animate([{opacity:1},{opacity:1}],452);
+    const animations = closing ? circleOut() : bandsIn();
+    const midpoint = wipe.animate([{opacity:1},{opacity:1}],closing ? 420 : 452);
     await midpoint.finished;
     if (id !== wipeId) return;
     covered();
-    await Promise.all([...animations,spin].map(a => a.finished));
+    await Promise.all(animations.map(a => a.finished));
     if (id === wipeId) {
       wipe.hidePopover();
       wipe.replaceChildren();
