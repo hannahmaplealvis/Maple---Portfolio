@@ -307,7 +307,10 @@ const Maple = {
   }
   let closing = false;
   // Keep history to one entry per viewing session, including previous and next.
-  function show(index, autoplay) {
+  // Remember sections only for this page load. Next/previous stays in the same popup.
+  const viewedSections = new Set();
+  let animatePopup = false;
+  function show(index, autoplay, opener = films[index]) {
     const link = films[index];
     if (!link) return;
     stopClip();
@@ -339,10 +342,12 @@ const Maple = {
     if (!dialog.open) {
       closing = false;
       Maple.lenis?.stop();
-      const animate = autoplay;
-      if (animate) dialog.classList.add("waiting-for-wipe");
+      const section = opener.closest("section[id]");
+      animatePopup = autoplay && !viewedSections.has(section);
+      if (autoplay) viewedSections.add(section);
+      dialog.classList.toggle("waiting-for-wipe", animatePopup);
       dialog.showModal();
-      if (animate) sweep(false, () => dialog.classList.remove("waiting-for-wipe"));
+      if (animatePopup) sweep(false, () => dialog.classList.remove("waiting-for-wipe"));
     }
     close.focus({preventScroll:true});
     dialog.scrollTop = 0;
@@ -360,6 +365,7 @@ const Maple = {
   function leave() {
     if (closing || !dialog.open) return;
     const link = films[playing];
+    if (!animatePopup) return dismiss(link);
     closing = true;
     player.pause();
     sweep(true, () => {
@@ -396,7 +402,7 @@ const Maple = {
       const index = Math.max(0,films.indexOf(link));
       if(link.closest(".feature") && location.hash.startsWith("#watch/"))history.replaceState(null,"",routeFor(link));
       else history.pushState({watch:true}, "", routeFor(films[index]));
-      show(index,true);
+      show(index,true,link);
     });
   }
   steps.forEach(button => button.addEventListener("click", () => {
