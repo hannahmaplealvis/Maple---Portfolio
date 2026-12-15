@@ -229,15 +229,15 @@ const Maple = {
       {...travel(0), offset:.38},
       {...travel(0), offset:.62, easing:"cubic-bezier(.7,0,.32,1)"},
       travel(-100)
-    ], {duration:640, delay:110 * (closing ? count-1-i : i)/(count-1), fill:"both"}));
+    ], {duration:780, delay:125 * (closing ? count-1-i : i)/(count-1), fill:"both"}));
     const spin = star.animate([
       {transform:"scale(0) rotate(-90deg)"},
       {transform:"scale(1.12) rotate(10deg)",offset:.42},
       {transform:"scale(1) rotate(30deg)",offset:.58},
       {transform:"scale(0) rotate(150deg)"}
-    ], {duration:420, delay:165, fill:"both", direction:closing ? "reverse" : "normal"});
+    ], {duration:510, delay:197, fill:"both", direction:closing ? "reverse" : "normal"});
     // Wait for the last band to cover the viewport before swapping scenes.
-    const midpoint = wipe.animate([{opacity:1},{opacity:1}],375);
+    const midpoint = wipe.animate([{opacity:1},{opacity:1}],452);
     await midpoint.finished;
     if (id !== wipeId) return;
     covered();
@@ -281,7 +281,7 @@ const Maple = {
     if (!dialog.open) {
       closing = false;
       Maple.lenis?.stop();
-      const animate = autoplay && link.closest("#other-works");
+      const animate = autoplay;
       if (animate) dialog.classList.add("waiting-for-wipe");
       dialog.showModal();
       if (animate) sweep(false, () => dialog.classList.remove("waiting-for-wipe"));
@@ -302,14 +302,12 @@ const Maple = {
   function leave() {
     if (closing || !dialog.open) return;
     const link = films[playing];
-    if (link.closest("#other-works")) {
-      closing = true;
-      player.pause();
-      sweep(true, () => {
-        if (dialog.open && films[playing] === link) dismiss(link);
-        closing = false;
-      });
-    } else dismiss(link);
+    closing = true;
+    player.pause();
+    sweep(true, () => {
+      if (dialog.open && films[playing] === link) dismiss(link);
+      closing = false;
+    });
   }
   function dismiss(link) {
     dialog.close();
